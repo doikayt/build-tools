@@ -1,4 +1,11 @@
-import { describe, test, expect, beforeAll, beforeEach, afterEach } from "vitest";
+import {
+  describe,
+  test,
+  expect,
+  beforeAll,
+  beforeEach,
+  afterEach,
+} from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -17,7 +24,10 @@ let parse: Parse;
 beforeAll(async () => {
   // Mermaid expects a browser. A bare jsdom window is enough for parsing.
   const dom = new JSDOM("<!doctype html><html><body></body></html>");
-  Object.assign(globalThis, { window: dom.window, document: dom.window.document });
+  Object.assign(globalThis, {
+    window: dom.window,
+    document: dom.window.document,
+  });
   const { default: mermaid } = await import("mermaid");
   parse = (text) => mermaid.parse(text);
 }, 60_000);
@@ -45,13 +55,17 @@ function mermaidSource(diagram: string): string {
 
 describe("generated class diagrams parse with Mermaid", () => {
   test("the check detects a brace inside a class body", async () => {
-    const bad = "classDiagram\n  class A {\n    +x Record<string, { v?: string }>\n  }";
+    const bad =
+      "classDiagram\n  class A {\n    +x Record<string, { v?: string }>\n  }";
 
     await expect(parse(bad)).rejects.toThrow();
   }, 60_000);
 
   test("a plain interface parses", async () => {
-    write("types.ts", "export interface Plain { name: string; count?: number }");
+    write(
+      "types.ts",
+      "export interface Plain { name: string; count?: number }"
+    );
 
     await expect(
       parse(mermaidSource(buildComponentClassDiagram(tmpDir)))

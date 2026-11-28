@@ -90,6 +90,7 @@ classDiagram
 | `buildComponentClassDiagram` | leafDir: string<br>warn: (msg: string) => void | string | Builds a Mermaid classDiagram block for a single leaf component directory. |
 | `buildComponentsFlowchart` | components: string[]<br>edges: ImportEdge[] | string | Builds a Mermaid flowchart TB diagram showing leaf components as compact subgraphs with inter-component import dependency arrows. |
 | `buildComponentsTable` | components: string[]<br>descriptions: Map<string, string \| undefined> | string | Builds a Markdown table listing leaf components and their descriptions. |
+| `toMermaidMemberType` | typeText: string | string | Rewrites TypeScript type text so that it can sit in a Mermaid classDiagram member line. |
 
 #### markdown
 ```mermaid
