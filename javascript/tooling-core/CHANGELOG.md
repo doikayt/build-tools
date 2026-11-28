@@ -1,5 +1,13 @@
 # @datalackey/tooling-core
 
+## 1.4.22
+
+### Patch Changes
+
+- - fix: fake fix to kick off release
+  - fix(build): drop the missing format target from update-all-format
+  - fix(update-markdown-uml): keep braces out of class diagram members
+
 ## 1.4.21
 
 ### Patch Changes
