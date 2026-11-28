@@ -299,3 +299,78 @@ describe("buildComponentClassDiagram() — function-only fallback", () => {
     expect(row).toContain("| number |");
   }, 20_000);
 });
+
+describe("buildComponentClassDiagram() member text and Mermaid braces", () => {
+  // A brace inside a class body starts a nested body in Mermaid's classDiagram grammar,
+  // so one inline object type makes the whole diagram fail to render.
+  function bodyLines(diagram: string): string[] {
+    return diagram
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l !== "" && !/^class \w+ \{$/.test(l) && l !== "}");
+  }
+
+  test("an inline object type in an interface member leaves no braces in the member line", () => {
+    write(
+      "types.ts",
+      [
+        "export interface Command {",
+        "  optionHelp?: Record<string, { value?: string; text: string }>;",
+        "}",
+      ].join("\n")
+    );
+    const member = bodyLines(buildComponentClassDiagram(tmpDir)).find((l) =>
+      l.includes("optionHelp")
+    )!;
+
+    expect(member).not.toMatch(/[{}]/);
+  }, 20_000);
+
+  test("an inline object type in a class property leaves no braces in the member line", () => {
+    write(
+      "box.ts",
+      [
+        "export class Box {",
+        "  public size: { width: number; height: number } = { width: 0, height: 0 };",
+        "}",
+      ].join("\n")
+    );
+    const member = bodyLines(buildComponentClassDiagram(tmpDir)).find((l) =>
+      l.includes("size")
+    )!;
+
+    expect(member).not.toMatch(/[{}]/);
+  }, 20_000);
+
+  test("nested inline object types leave no braces", () => {
+    write(
+      "types.ts",
+      [
+        "export interface Deep {",
+        "  tree: { left: { value: number }; right?: { value: number } };",
+        "}",
+      ].join("\n")
+    );
+    const member = bodyLines(buildComponentClassDiagram(tmpDir)).find((l) =>
+      l.includes("tree")
+    )!;
+
+    expect(member).not.toMatch(/[{}]/);
+  }, 20_000);
+
+  test("ordinary generic and function types are left as they are", () => {
+    write(
+      "types.ts",
+      [
+        "export interface Plain {",
+        "  items: Map<string, number[]>;",
+        "  run: (args: string[]) => Promise<number>;",
+        "}",
+      ].join("\n")
+    );
+    const lines = bodyLines(buildComponentClassDiagram(tmpDir));
+
+    expect(lines).toContain("+items Map<string, number[]>");
+    expect(lines).toContain("+run (args: string[]) => Promise<number>");
+  }, 20_000);
+});

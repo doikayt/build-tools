@@ -1,6 +1,7 @@
 import { Project, type FunctionDeclaration } from "ts-morph";
 import path from "node:path";
 import { extractFirstSentence } from "@doikayt/tooling-core";
+import { toMermaidMemberType } from "./toMermaidMemberType.js";
 
 /**
  * Builds a Mermaid classDiagram block for a single leaf component directory.
@@ -56,13 +57,17 @@ export function buildComponentClassDiagram(
 
       for (const prop of cls.getProperties()) {
         const vis = visibilitySymbol(prop.getScope());
-        const typeText = prop.getTypeNode()?.getText() ?? "unknown";
+        const typeText = toMermaidMemberType(
+          prop.getTypeNode()?.getText() ?? "unknown"
+        );
         lines.push(`    ${vis}${prop.getName()} ${typeText}`);
       }
 
       for (const method of cls.getMethods()) {
         const vis = visibilitySymbol(method.getScope());
-        const returnType = method.getReturnTypeNode()?.getText() ?? "unknown";
+        const returnType = toMermaidMemberType(
+          method.getReturnTypeNode()?.getText() ?? "unknown"
+        );
         const params = method
           .getParameters()
           .map((p) => p.getName())
@@ -95,12 +100,16 @@ export function buildComponentClassDiagram(
 
       for (const prop of iface.getProperties()) {
         const optional = prop.hasQuestionToken() ? "?" : "";
-        const typeText = prop.getTypeNode()?.getText() ?? "unknown";
+        const typeText = toMermaidMemberType(
+          prop.getTypeNode()?.getText() ?? "unknown"
+        );
         lines.push(`    +${prop.getName()}${optional} ${typeText}`);
       }
 
       for (const method of iface.getMethods()) {
-        const returnType = method.getReturnTypeNode()?.getText() ?? "unknown";
+        const returnType = toMermaidMemberType(
+          method.getReturnTypeNode()?.getText() ?? "unknown"
+        );
         const params = method
           .getParameters()
           .map((p) => p.getName())
