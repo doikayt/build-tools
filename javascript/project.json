@@ -75,8 +75,7 @@
       ],
       "dependsOn": [
         "build-tools-workspace:update-docs",
-        "build-tools-workspace:update-format",
-        "build-tools-workspace:format"
+        "build-tools-workspace:update-format"
       ]
     },
     "check-toc": {
