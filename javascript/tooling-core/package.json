@@ -1,6 +1,6 @@
 {
   "name": "@doikayt/tooling-core",
-  "version": "1.4.20",
+  "version": "1.4.21",
   "type": "module",
   "engines": {
     "node": ">=22"

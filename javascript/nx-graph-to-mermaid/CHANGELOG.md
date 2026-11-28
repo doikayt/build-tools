@@ -1,5 +1,14 @@
 # @datalackey/nx-graph-to-mermaid
 
+## 1.4.21
+
+### Patch Changes
+
+- - fix(build): drop the missing format target from update-all-format
+  - fix(update-markdown-uml): keep braces out of class diagram members
+- Updated dependencies
+  - @doikayt/tooling-core@1.4.21
+
 ## 1.4.20
 
 ### Patch Changes
