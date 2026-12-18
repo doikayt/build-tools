@@ -305,6 +305,72 @@ fi
 echo "✔ timeout detected"
 echo
 
+# ------------------------------------------------------------
+# Footnote definitions are not link reference definitions
+# ------------------------------------------------------------
+
+echo "→ footnote whose body is a link exits 0 (no false 'file not found')"
+
+FILE="$(make_fixture footnote-link-body.md)"
+
+set +e
+OUTPUT="$(node "$CLI" --check -n "$FILE" 2>/dev/null)"
+STATUS=$?
+set -e
+
+if [[ "$STATUS" -ne 0 ]] || echo "$OUTPUT" | grep -q "✗"; then
+  echo "ERROR: expected exit 0 and no errors for footnote link body"
+  echo "$OUTPUT"
+  exit 1
+fi
+
+echo "✔ footnote link body passed"
+echo
+
+echo "→ broken links inside footnote bodies are still reported"
+
+FILE="$(make_fixture footnote-broken-body.md)"
+
+set +e
+OUTPUT="$(node "$CLI" --check -n "$FILE" 2>/dev/null)"
+STATUS=$?
+set -e
+
+if [[ "$STATUS" -ne 1 ]]; then
+  echo "ERROR: expected exit 1 for broken footnote links"
+  echo "$OUTPUT"
+  exit 1
+fi
+
+for expected in "does-not-exist.md" "#no-such-anchor"; do
+  if ! echo "$OUTPUT" | grep -q "✗.*$expected"; then
+    echo "ERROR: expected a broken-link error for $expected"
+    echo "$OUTPUT"
+    exit 1
+  fi
+done
+
+echo "✔ broken footnote body links detected"
+echo
+
+echo "→ a real reference definition still reports as broken"
+
+FILE="$(make_fixture reference-definition-broken.md)"
+
+set +e
+OUTPUT="$(node "$CLI" --check -n "$FILE" 2>/dev/null)"
+STATUS=$?
+set -e
+
+if [[ "$STATUS" -ne 1 ]] || ! echo "$OUTPUT" | grep -q "✗.*does-not-exist.md"; then
+  echo "ERROR: expected exit 1 with broken reference definition"
+  echo "$OUTPUT"
+  exit 1
+fi
+
+echo "✔ reference definition still validated"
+echo
+
 echo "========================================"
 echo " ✅ LINK VALIDATION INTEGRATION TESTS PASSED"
 echo "========================================"

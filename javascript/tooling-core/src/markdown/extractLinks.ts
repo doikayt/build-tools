@@ -67,8 +67,6 @@ export function extractLinks(
     startMarker,
     endMarker
   );
-  const tree = unified().use(remarkParse).parse(markdownText);
-
   const links: LinkRecord[] = [];
   let skippedCount = 0;
 
@@ -92,17 +90,44 @@ export function extractLinks(
     links.push({ href: href, line: line, kind: kind });
   }
 
-  visit(tree, "link", (node: Link) => {
-    processNode(node.url, node.position?.start.line ?? 0);
-  });
+  // lineOffset shifts positions when scanning a fragment of the document
+  // (a footnote body) so reported line numbers stay absolute.
+  function collect(text: string, lineOffset: number): void {
+    const tree = unified().use(remarkParse).parse(text);
 
-  visit(tree, "image", (node: Image) => {
-    processNode(node.url, node.position?.start.line ?? 0);
-  });
+    visit(tree, "link", (node: Link) => {
+      processNode(node.url, (node.position?.start.line ?? 0) + lineOffset);
+    });
 
-  visit(tree, "definition", (node: Definition) => {
-    processNode(node.url, node.position?.start.line ?? 0);
-  });
+    visit(tree, "image", (node: Image) => {
+      processNode(node.url, (node.position?.start.line ?? 0) + lineOffset);
+    });
+
+    visit(tree, "definition", (node: Definition) => {
+      const line = (node.position?.start.line ?? 0) + lineOffset;
+
+      // `[^id]: body` is a footnote definition, not a link reference
+      // definition `[label]: destination`. remark-parse without footnote
+      // support reads it as the latter, so a link-shaped body would be
+      // resolved as a file path. Footnote bodies are ordinary inline
+      // Markdown: scan the body for links instead.
+      if ((node.label ?? node.identifier).startsWith("^")) {
+        const start = node.position?.start.offset;
+        const end = node.position?.end.offset;
+        if (start !== undefined && end !== undefined) {
+          const body = text
+            .slice(start, end)
+            .replace(/^\[\^[^\]]*\]:[ \t]*/, "");
+          collect(body, line - 1);
+        }
+        return;
+      }
+
+      processNode(node.url, line);
+    });
+  }
+
+  collect(markdownText, 0);
 
   return { links: links, skippedCount: skippedCount };
 }

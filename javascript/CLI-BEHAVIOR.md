@@ -213,6 +213,9 @@ Verifies links in the authored body of the file — outside the TOC block. Cover
 - relative links with anchors (e.g. `[x](./other-doc.md#install)`)
 - fragment-only same-file links (e.g. `[x](#install)`)
 - image paths (e.g. `![diagram](./diagram.png)`)
+- links inside footnote definitions (`[^1]: see [x](./other.md)`); a footnote
+  is not a link reference definition, so its body is scanned like any other
+  inline Markdown
 
 Links using `mailto:`, `tel:`, `data:`, or `javascript:` schemes are ignored.
 
