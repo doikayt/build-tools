@@ -2,17 +2,17 @@
 
 
 <!-- TOC:START -->
-- [@doikayt/NX-graph-to-mermaid](#doikaytnx-graph-to-mermaid)
+- [@doikayt/NX-graph-to-mermaid](#doikayt-nx-graph-to-mermaid)
   - [Overview](#overview)
   - [Adding Documentation To NX Configuration](#adding-documentation-to-nx-configuration)
   - [Installation](#installation)
-  - [Extending `project.json`](#extending-projectjson)
+  - [Extending `project.json`](#extending-project-json)
   - [Dependency Rendering](#dependency-rendering)
 - [Usage](#usage)
-  - [Diagram Injection Targets Special Start/End Markers](#diagram-injection-targets-special-startend-markers)
+  - [Diagram Injection Targets Special Start/End Markers](#diagram-injection-targets-special-start-end-markers)
   - [Generate Mode](#generate-mode)
   - [Inject Mode](#inject-mode)
-  - [Update Mode (Generate + Inject)](#update-mode-generate--inject)
+  - [Update Mode (Generate + Inject)](#update-mode-generate-inject)
   - [Check Mode (CI Drift Detection)](#check-mode-ci-drift-detection)
   - [Debug Mode](#debug-mode)
 - [Single-File Operation Only](#single-file-operation-only)

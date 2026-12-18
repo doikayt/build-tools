@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import { extractLinks } from "./extractLinks.js";
 import { parseHeadings } from "./parseHeadings.js";
-import { validateFragmentLink } from "./validateFragmentLink.js";
-import { validateRelativeLink } from "./validateRelativeLink.js";
+import { extractAnchors } from "./extractAnchors.js";
+import { checkFragmentLink } from "./validateFragmentLink.js";
+import { checkRelativeLink } from "./validateRelativeLink.js";
+import { isIgnoredLink } from "./isIgnoredLink.js";
+import { DEFAULT_LINK_STYLE } from "./slug.js";
 import { validateExternalLink } from "./validateExternalLink.js";
 import { runWithConcurrency } from "../util/concurrency.js";
 import type {
@@ -40,7 +43,9 @@ export async function validateMarkdownLinks(
     `validateMarkdownLinks: extracted linkCount=${links.length} skippedCount=${skippedCount}`
   );
 
-  const headings = parseHeadings(markdownText);
+  const linkStyle = options.linkStyle ?? DEFAULT_LINK_STYLE;
+  const headings = parseHeadings(markdownText, { linkStyle: linkStyle });
+  const anchors = extractAnchors(markdownText);
 
   options.onDebug?.(
     `validateMarkdownLinks: parsed headingCount=${headings.length}`
@@ -48,7 +53,14 @@ export async function validateMarkdownLinks(
 
   for (const link of links) {
     if (link.kind === "fragment") {
-      const error = validateFragmentLink(filePath, link, headings);
+      const { error, warning } = checkFragmentLink(
+        filePath,
+        link,
+        headings,
+        anchors,
+        linkStyle
+      );
+      if (warning !== null) warnings.push(warning);
       if (error !== null) {
         options.onDebug?.(
           `validateMarkdownLinks: fragment FAIL href=${link.href} reason=${error.reason}`
@@ -63,7 +75,10 @@ export async function validateMarkdownLinks(
     }
 
     if (link.kind === "relative") {
-      const error = validateRelativeLink(filePath, link);
+      const { error, warning } = checkRelativeLink(filePath, link, {
+        linkStyle: linkStyle,
+      });
+      if (warning !== null) warnings.push(warning);
       if (error !== null) {
         options.onDebug?.(
           `validateMarkdownLinks: relative FAIL href=${link.href} reason=${error.reason}`
@@ -78,10 +93,15 @@ export async function validateMarkdownLinks(
     }
   }
 
-  const externalLinks =
+  const ignoreLinks = options.ignoreLinks ?? [];
+  const allExternal =
     options.validateExternal !== false
       ? links.filter((l) => l.kind === "external")
       : [];
+  const externalLinks = allExternal.filter(
+    (l) => !isIgnoredLink(l.href, ignoreLinks)
+  );
+  const ignoredCount = allExternal.length - externalLinks.length;
 
   options.onDebug?.(
     `validateMarkdownLinks: external links to validate: count=${
@@ -133,6 +153,6 @@ export async function validateMarkdownLinks(
     errors: errors,
     warnings: warnings,
     validatedCount: validatedCount,
-    skippedCount: skippedCount,
+    skippedCount: skippedCount + ignoredCount,
   };
 }

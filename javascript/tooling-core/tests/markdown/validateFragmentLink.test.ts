@@ -6,9 +6,30 @@ import {
 } from "../../src/index.js";
 
 const headings: HeadingRecord[] = [
-  { line: 1, rawText: "Introduction", slug: "introduction", level: 2 },
-  { line: 5, rawText: "Install", slug: "install", level: 2 },
-  { line: 9, rawText: "Install", slug: "install-1", level: 3 },
+  {
+    line: 1,
+    rawText: "Introduction",
+    source: "Introduction",
+    slug: "introduction",
+    githubSlug: "introduction",
+    level: 2,
+  },
+  {
+    line: 5,
+    rawText: "Install",
+    source: "Install",
+    slug: "install",
+    githubSlug: "install",
+    level: 2,
+  },
+  {
+    line: 9,
+    rawText: "Install",
+    source: "Install",
+    slug: "install-1",
+    githubSlug: "install-1",
+    level: 3,
+  },
 ];
 
 function makeLink(href: string, line = 10): LinkRecord {

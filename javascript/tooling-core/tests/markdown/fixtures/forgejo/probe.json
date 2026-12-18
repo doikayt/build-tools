@@ -1,0 +1,59 @@
+{
+  "forgejoVersion": "Forgejo 17.0.0-178-4e13368+gitea-1.22.0 (codeberg.org), captured 2026-12-17",
+  "source": "spike probe (scratch branch doikayt/writings spike/anchors)",
+  "note": "duplicates appear in document order; explicit <a id> anchors are valid targets",
+  "headings": [
+    {
+      "source": "What Happens When Marx and [Thomas Sankara](https://en.wikipedia.org/wiki/Thomas_Sankara) Meet Amway?",
+      "id": "what-happens-when-marx-and-thomas-sankara-https-en-wikipedia-org-wiki-thomas_sankara-meet-amway"
+    },
+    {
+      "source": "Same [Link](https://example.com/a_b) Twice",
+      "id": "same-link-https-example-com-a_b-twice"
+    },
+    {
+      "source": "Same [Link](https://example.com/a_b) Twice",
+      "id": "same-link-https-example-com-a_b-twice-1"
+    },
+    {
+      "source": "Inline `code` heading",
+      "id": "inline-code-heading"
+    },
+    {
+      "source": "Emphasis *star* and **bold** and _under_",
+      "id": "emphasis-star-and-bold-and-_under_"
+    },
+    {
+      "source": "Image ![alt text](https://example.com/i.png) heading",
+      "id": "image-alt-text-https-example-com-i-png-heading"
+    },
+    {
+      "source": "Dup",
+      "id": "dup"
+    },
+    {
+      "source": "Dup",
+      "id": "dup-1"
+    },
+    {
+      "source": "Dup",
+      "id": "dup-2"
+    },
+    {
+      "source": "Ünïcode café",
+      "id": "ünïcode-café"
+    },
+    {
+      "source": "Trailing question?",
+      "id": "trailing-question"
+    },
+    {
+      "source": "Escaped socialism-\\*",
+      "id": "escaped-socialism"
+    },
+    {
+      "source": "Amp &amp; entity &",
+      "id": "amp-amp-entity"
+    }
+  ]
+}

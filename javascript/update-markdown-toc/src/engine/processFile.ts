@@ -27,7 +27,7 @@ export function processFile(
   let updated: string;
 
   try {
-    updated = generateTOC(content);
+    updated = generateTOC(content, { linkStyle: config.linkStyle });
   } catch (err: unknown) {
     const message = toErrorMessage(err);
 

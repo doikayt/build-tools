@@ -48,6 +48,17 @@ export type {
   ExternalLinkStatus,
 } from "./markdown/types.js";
 export { slugHeading } from "./markdown/slugHeading.js";
+export {
+  assignSlugs,
+  isLinkStyle,
+  LINK_STYLES,
+  DEFAULT_LINK_STYLE,
+} from "./markdown/slug.js";
+export type { LinkStyle, SlugInput } from "./markdown/slug.js";
+export { extractAnchors } from "./markdown/extractAnchors.js";
+export { isIgnoredLink } from "./markdown/isIgnoredLink.js";
+export { readMarkdownToolsConfig } from "./cli/readMarkdownToolsConfig.js";
+export type { MarkdownToolsConfig } from "./cli/readMarkdownToolsConfig.js";
 export { validateFragmentLink } from "./markdown/validateFragmentLink.js";
 export { validateRelativeLink } from "./markdown/validateRelativeLink.js";
 export { validateExternalLink } from "./markdown/validateExternalLink.js";

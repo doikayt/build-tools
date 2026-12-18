@@ -1,7 +1,7 @@
 # update-markdown-uml — Design Document
 
 <!-- TOC:START -->
-- [update-markdown-uml — Design Document](#update-markdown-uml--design-document)
+- [update-markdown-uml — Design Document](#update-markdown-uml-design-document)
   - [Overview](#overview)
   - [Design Principles](#design-principles)
     - [Diagrams as Architectural Fitness Functions](#diagrams-as-architectural-fitness-functions)
@@ -17,7 +17,7 @@
   - [Source Discovery](#source-discovery)
   - [Component Description Convention](#component-description-convention)
   - [CLI Interface](#cli-interface)
-    - [`--exclude-components` / `-x`](#--exclude-components---x)
+    - [`--exclude-components` / `-x`](#exclude-components-x)
   - [Check Mode](#check-mode)
   - [Recursive Mode](#recursive-mode)
   - [Output and Summary](#output-and-summary)

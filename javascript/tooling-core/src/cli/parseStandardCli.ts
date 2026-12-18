@@ -2,6 +2,13 @@ import type { RunConfig } from "../repository/types.js";
 import type { PluginOption } from "./types.js";
 import type { ParsedCliResult } from "./types.js";
 import { debugLog } from "../util/debugLog.js";
+import {
+  DEFAULT_LINK_STYLE,
+  isLinkStyle,
+  LINK_STYLES,
+} from "../markdown/slug.js";
+import type { LinkStyle } from "../markdown/slug.js";
+import type { MarkdownToolsConfig } from "./readMarkdownToolsConfig.js";
 
 // Option B: PluginOption[] is passed into parseStandardCli so the parser
 // knows upfront which unknown flags require values. This eliminates the
@@ -21,7 +28,8 @@ export function validateConfig(
 
 export function parseStandardCli(
   argv: string[],
-  pluginOptions?: PluginOption[]
+  pluginOptions?: PluginOption[],
+  projectDefaults: MarkdownToolsConfig = {}
 ): ParsedCliResult<RunConfig> {
   const args = argv;
 
@@ -45,6 +53,8 @@ export function parseStandardCli(
 
   let validateExternalLinks = true;
   let linkTimeoutMs = DEFAULT_LINK_TIMEOUT_MS;
+  let linkStyle: LinkStyle = projectDefaults.linkStyle ?? DEFAULT_LINK_STYLE;
+  const cliIgnoreLinks: string[] = [];
 
   const positionals: string[] = [];
   const passthrough: string[] = [];
@@ -118,6 +128,35 @@ export function parseStandardCli(
         continue;
       }
 
+      case "--link-style": {
+        const next = args[i + 1];
+        if (next === undefined || next.startsWith("-")) {
+          throw new Error(
+            `--link-style requires a value: ${LINK_STYLES.join(" or ")}`
+          );
+        }
+        if (!isLinkStyle(next)) {
+          throw new Error(
+            `--link-style must be one of ${LINK_STYLES.join(
+              ", "
+            )} (got "${next}")`
+          );
+        }
+        linkStyle = next;
+        i++;
+        continue;
+      }
+
+      case "--ignore-link": {
+        const next = args[i + 1];
+        if (next === undefined || next.startsWith("-")) {
+          throw new Error("--ignore-link requires a domain or URL");
+        }
+        cliIgnoreLinks.push(next);
+        i++;
+        continue;
+      }
+
       case "-e":
       case "--exclude": {
         const next = args[i + 1];
@@ -175,6 +214,8 @@ export function parseStandardCli(
     debug: debug,
     validateExternalLinks: validateExternalLinks,
     linkTimeoutMs: linkTimeoutMs,
+    linkStyle: linkStyle,
+    ignoreLinks: [...(projectDefaults.ignoreLinks ?? []), ...cliIgnoreLinks],
   };
 
   validateConfig(config, positionals);

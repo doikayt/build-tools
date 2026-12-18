@@ -1,7 +1,7 @@
 
 
 <!-- TOC:START -->
-- [@doikayt/update-markdown-uml](#doikaytupdate-markdown-uml)
+- [@doikayt/update-markdown-uml](#doikayt-update-markdown-uml)
   - [Terminology](#terminology)
   - [What It Does](#what-it-does)
     - [Function-only components](#function-only-components)

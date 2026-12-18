@@ -1,4 +1,5 @@
 import { parseHeadings } from "@doikayt/tooling-core";
+import type { LinkStyle } from "@doikayt/tooling-core";
 
 const START = "<!-- TOC:START -->";
 const END = "<!-- TOC:END -->";
@@ -13,7 +14,10 @@ function detectLineEnding(text: string): "\r\n" | "\n" {
   return text.includes("\r\n") ? "\r\n" : "\n";
 }
 
-export function generateTOC(content: string): string {
+export function generateTOC(
+  content: string,
+  options: { linkStyle?: LinkStyle } = {}
+): string {
   const lineEnding = detectLineEnding(content);
 
   const stripped = stripInlineCode(content);
@@ -49,7 +53,9 @@ export function generateTOC(content: string): string {
   // We restrict to ATX-style headings (lines starting with `#`) which are the
   // only form a user would deliberately put in a TOC.
   const sourceLines = contentWithoutTOC.split(lineEnding);
-  const headings = parseHeadings(contentWithoutTOC).filter(
+  const headings = parseHeadings(contentWithoutTOC, {
+    linkStyle: options.linkStyle,
+  }).filter(
     (h) => h.line > 0 && /^#{1,6}\s/.test(sourceLines[h.line - 1] ?? "")
   );
 

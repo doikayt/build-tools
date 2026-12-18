@@ -1,3 +1,4 @@
+import type { LinkStyle } from "../markdown/slug.js";
 import type { RunMode } from "../cli/types.js";
 
 export interface FileProcessor<TConfig extends RunConfig> {
@@ -14,6 +15,10 @@ export interface RunConfig {
   debug: boolean;
   validateExternalLinks: boolean;
   linkTimeoutMs: number;
+  /** Heading anchor style for fragment links. Default: forgejo. */
+  linkStyle?: LinkStyle;
+  /** External links to skip when validating: domains or URL prefixes. */
+  ignoreLinks?: string[];
 }
 
 export type ProcessingStatus =

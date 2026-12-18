@@ -174,6 +174,11 @@ classDiagram
   class ResolvedTargets {
     <<type>>
   }
+  class MarkdownToolsConfig {
+    <<interface>>
+    +linkStyle? LinkStyle
+    +ignoreLinks? string[]
+  }
   class RunCliOptions {
     <<interface>>
     +descriptor PluginDescriptor<TConfig>
@@ -222,6 +227,17 @@ classDiagram
     +startIndex number
     +endIndex number
   }
+  class FragmentResolution {
+    <<type>>
+  }
+  class SlugInput {
+    <<interface>>
+    +rawText string
+    +source string
+  }
+  class LinkStyle {
+    <<type>>
+  }
   class LinkRecord {
     <<interface>>
     +href string
@@ -232,7 +248,9 @@ classDiagram
     <<interface>>
     +line number
     +rawText string
+    +source string
     +slug string
+    +githubSlug string
     +level number
   }
   class FileLineRef {
@@ -265,6 +283,8 @@ classDiagram
     +managedBlockStartMarker? string
     +managedBlockEndMarker? string
     +verbose? boolean
+    +linkStyle? LinkStyle
+    +ignoreLinks? string[]
     +onVerbose? (message: string) => void
     +onDebug? (message: string) => void
   }
@@ -336,6 +356,8 @@ classDiagram
     +debug boolean
     +validateExternalLinks boolean
     +linkTimeoutMs number
+    +linkStyle? LinkStyle
+    +ignoreLinks? string[]
   }
   class ProcessingStatus {
     <<type>>

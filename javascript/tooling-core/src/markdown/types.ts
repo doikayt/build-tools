@@ -1,3 +1,5 @@
+import type { LinkStyle } from "./slug.js";
+
 export type LinkKind = "relative" | "external" | "fragment";
 
 export interface LinkRecord {
@@ -9,7 +11,12 @@ export interface LinkRecord {
 export interface HeadingRecord {
   line: number;
   rawText: string;
+  /** Raw markdown source of the heading text (link URLs and markup included). Forgejo slugs this. */
+  source: string;
+  /** Anchor for the style in use (see LinkStyle), duplicates numbered. */
   slug: string;
+  /** Anchor GitHub would generate; lets Forgejo-style runs warn about portability. */
+  githubSlug: string;
   /** Heading depth 1–6 (number of # characters). Used by consumers such as TOC generators to compute indentation. */
   level: number;
 }
@@ -43,6 +50,10 @@ export interface LinkValidationOptions {
   managedBlockStartMarker?: string;
   managedBlockEndMarker?: string;
   verbose?: boolean;
+  /** Heading anchor style for fragment checks. Default: forgejo. */
+  linkStyle?: LinkStyle;
+  /** External links to skip: a domain (also matches subdomains) or a URL prefix. */
+  ignoreLinks?: string[];
   onVerbose?: (message: string) => void;
   onDebug?: (message: string) => void;
 }

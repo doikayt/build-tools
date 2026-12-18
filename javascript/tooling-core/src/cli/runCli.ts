@@ -9,6 +9,7 @@ import { listFilesToProcess } from "./listFilesToProcess.js";
 import { printHelp } from "./printHelp.js";
 import { runPlugin } from "./runPlugin.js";
 
+import { readMarkdownToolsConfig } from "./readMarkdownToolsConfig.js";
 import { debugLog } from "../util/debugLog.js";
 import { toErrorMessage } from "../util/toErrorMessage.js";
 import type { RepositoryStats } from "../repository/RepositoryRunner.js";
@@ -52,6 +53,8 @@ const STANDARD_FLAGS = new Set([
   "--no-external-link-check",
   "-l",
   "--link-timeout-ms",
+  "--link-style",
+  "--ignore-link",
 ]);
 
 function validateDescriptorOptions<TConfig extends RunConfig>(
@@ -76,7 +79,11 @@ export async function runCli<TConfig extends RunConfig = RunConfig>(
   // Pass plugin-specific options into parseStandardCli so it knows which
   // unknown flags require values — avoids peek heuristics in the parser.
   const parsed = attempt(() =>
-    parseStandardCli(argv, options.descriptor.options)
+    parseStandardCli(
+      argv,
+      options.descriptor.options,
+      readMarkdownToolsConfig(process.cwd())
+    )
   );
   const positionals = parsed.positionals ?? [];
 

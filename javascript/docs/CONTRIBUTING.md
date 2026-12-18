@@ -1,5 +1,5 @@
 <!-- TOC:START -->
-- [Contributing to JavaScript/TypeScript/Node Packages](#contributing-to-javascripttypescriptnode-packages)
+- [Contributing to JavaScript/TypeScript/Node Packages](#contributing-to-javascript-typescript-node-packages)
   - [First-Time Setup](#first-time-setup)
   - [Overall Repo Structure Model](#overall-repo-structure-model)
   - [Build Pipeline](#build-pipeline)
@@ -13,7 +13,7 @@
     - [1. Ensure a Clean Working Tree](#1-ensure-a-clean-working-tree)
     - [2. Run All Tests](#2-run-all-tests)
     - [3. Create a Changeset](#3-create-a-changeset)
-    - [4. Push — CI does the rest](#4-push--ci-does-the-rest)
+    - [4. Push — CI does the rest](#4-push-ci-does-the-rest)
     - [5. Verify Release](#5-verify-release)
   - [Versioning Tiers](#versioning-tiers)
     - [Forcing a specific bump level](#forcing-a-specific-bump-level)

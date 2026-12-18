@@ -1,5 +1,5 @@
 <!-- TOC:START -->
-- [Tooling for JavaScript/TypeScript/Node Projects](#tooling-for-javascripttypescriptnode-projects)
+- [Tooling for JavaScript/TypeScript/Node Projects](#tooling-for-javascript-typescript-node-projects)
   - [Overview](#overview)
   - [Packages](#packages)
   - [Local Development](#local-development)

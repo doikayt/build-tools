@@ -23,6 +23,16 @@ const STANDARD_OPTIONS = [
       "Timeout in milliseconds for external link requests (default: 3000)",
   },
   {
+    flag: "--link-style <forgejo|github>",
+    description:
+      "Heading anchor style for TOC and fragment links (default: forgejo)",
+  },
+  {
+    flag: "--ignore-link <domain|url>",
+    description:
+      "Skip external-link checks for a domain or URL prefix (repeatable)",
+  },
+  {
     flag: "-v, --verbose",
     description: "Print status for every file processed",
   },

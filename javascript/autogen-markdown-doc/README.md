@@ -1,5 +1,5 @@
 <!-- TOC:START -->
-- [@doikayt/autogen-markdown-doc](#doikaytautogen-markdown-doc)
+- [@doikayt/autogen-markdown-doc](#doikayt-autogen-markdown-doc)
   - [Bundled Plugins](#bundled-plugins)
   - [Installation](#installation)
   - [Usage](#usage)

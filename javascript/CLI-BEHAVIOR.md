@@ -9,12 +9,13 @@
     - [Needs-update](#needs-update)
     - [Skipped](#skipped)
 - [3. Default Output Behavior](#3-default-output-behavior)
-- [4. Verbose Mode (`--verbose`)](#4-verbose-mode---verbose)
-- [5. Quiet Mode (`--quiet`)](#5-quiet-mode---quiet)
-- [5a. Debug Mode (`--debug`)](#5a-debug-mode---debug)
-  - [6. Check Mode (`--check`)](#6-check-mode---check)
+- [4. Verbose Mode (`--verbose`)](#4-verbose-mode-verbose)
+- [5. Quiet Mode (`--quiet`)](#5-quiet-mode-quiet)
+- [5a. Debug Mode (`--debug`)](#5a-debug-mode-debug)
+  - [6. Check Mode (`--check`)](#6-check-mode-check)
     - [TOC Validation](#toc-validation)
     - [Intra-document Link Validation](#intra-document-link-validation)
+      - [Link style (`--link-style`)](#link-style-link-style)
     - [External Link Validation](#external-link-validation)
     - [Exit Behavior](#exit-behavior)
 - [7. Exit Codes](#7-exit-codes)
@@ -215,6 +216,44 @@ Verifies links in the authored body of the file — outside the TOC block. Cover
 
 Links using `mailto:`, `tel:`, `data:`, or `javascript:` schemes are ignored.
 
+Fragment links are checked against heading anchors in the configured **link
+style** (see below). Explicit `<a id="x">` and `<a name="x">` anchors in the
+document are also valid targets. HTML shown inside code blocks or code spans
+does not count.
+
+#### Link style (`--link-style`)
+
+Hosts build heading anchors differently, so the tool needs to know which one
+it serves:
+
+- `forgejo` (default) — Forgejo / Codeberg. The anchor is built from the raw
+  heading source, including link URLs and markup: lowercase, each run of
+  characters that are not letters, digits or `_` becomes one hyphen, and
+  leading and trailing hyphens are trimmed. Duplicate headings are numbered
+  `-1`, `-2`, ... in document order.
+- `github` — GitHub. The anchor is built from the rendered heading text
+  (github-slugger rules).
+
+The TOC generator and the link checker use the same anchors, so a generated
+TOC always passes its own check. TOC labels are always plain text, even for
+headings that contain links.
+
+When the style is `forgejo`, a fragment that is valid on Forgejo but would not
+resolve on GitHub (for example a heading containing a link, or `A.3`) is
+reported as a **warning**. Warnings never change the exit code.
+
+The style can also be set once per project in the nearest `package.json`;
+a command-line flag overrides it:
+
+```json
+{
+  "markdownTools": {
+    "linkStyle": "forgejo",
+    "ignoreLinks": ["wiki.example.org", "https://github.com/example/retired"]
+  }
+}
+```
+
 ### External Link Validation
 
 Verifies HTTP/HTTPS links by making outbound requests. Runs after intra-document
@@ -232,6 +271,11 @@ Per-run caching is planned for a subsequent release. In the meantime,
 time-sensitive CI environments.
 
 To disable external link validation entirely use `--no-external-link-check`.
+
+To skip specific links instead (private or retired sites that cannot be
+reached), use `--ignore-link <domain|url>`; it can be repeated. A domain entry
+matches that host and its subdomains; an entry containing `://` matches URLs
+that start with it. Ignored links are counted as skipped.
 
 ### Exit Behavior
 

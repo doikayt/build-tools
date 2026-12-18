@@ -10,9 +10,9 @@
 
 
 <!-- TOC:START -->
-- [@doikayt/update-markdown-toc](#doikaytupdate-markdown-toc)
+- [@doikayt/update-markdown-toc](#doikayt-update-markdown-toc)
   - [Introduction](#introduction)
-  - [Why not Some Other Markdown TOC Generator ?](#why-not-some-other-markdown-toc-generator-)
+  - [Why not Some Other Markdown TOC Generator ?](#why-not-some-other-markdown-toc-generator)
   - [Installation](#installation)
   - [Usage](#usage)
     - [Using npx (recommended)](#using-npx-recommended)
@@ -23,7 +23,7 @@
       - [Examples:](#examples)
   - [TOC Markers](#toc-markers)
   - [Usage Scenarios](#usage-scenarios)
-    - [As Part of code/test/debug Work Flow](#as-part-of-codetestdebug-work-flow)
+    - [As Part of code/test/debug Work Flow](#as-part-of-code-test-debug-work-flow)
     - [Continuous Integration](#continuous-integration)
       - [Link Validation in Check Mode](#link-validation-in-check-mode)
     - [Recursively Traversing a Folder Hierarchy to Process all files vs. Single File Processing](#recursively-traversing-a-folder-hierarchy-to-process-all-files-vs-single-file-processing)
@@ -131,6 +131,8 @@ Options:
   -c, --check                               Do not write files; exit non-zero if TOC is stale
   -n, --no-external-link-check              Skip external HTTP/HTTPS link validation during --check
   -l, --link-timeout-ms <ms>                Per-request timeout for external link checks (default: 3000)
+      --link-style <forgejo|github>         Heading anchor style for TOC and fragment links (default: forgejo)
+      --ignore-link <domain|url>            Skip external checks for a domain or URL prefix (repeatable)
   -r, --recursive <path-to-folder>          Recursively process all .md files under the given folder
   -e, --exclude   <dir1,dir2,...>           Directory names to exclude during recursive traversal (overrides default)
   -v, --verbose                             Print status for every file processed
@@ -404,15 +406,27 @@ Only bare (unquoted) marker strings activate the TOC region.
 
 ## Known Limitations
 
-**Fragment link validation with formatted headings**
+**Anchors are host-specific**
 
-Fragment link validation uses AST-based heading extraction, which may produce
-different slugs than the TOC generator for headings containing inline formatting
-such as code spans or bold text (e.g. `## Install \`foo\``).
+TOC links and fragment links are generated and checked with one slug function,
+in the style given by `--link-style` (default `forgejo`, for Forgejo and
+Codeberg). A document whose anchors are right for Forgejo can have dead
+fragment links on GitHub, and the reverse. In `forgejo` style the checker
+warns about each fragment that would not resolve on GitHub; warnings do not
+fail `--check`.
 
-In practice this affects only headings with inline code, bold, or italic syntax.
-Plain-text headings are unaffected. A fix to unify both paths is planned for a
-future release.
+**Links inside headings give long anchors**
+
+Forgejo builds the anchor from the raw heading source, so a heading such as
+`## Meet [Sankara](https://example.org/Thomas_Sankara)` gets the anchor
+`meet-sankara-https-example-org-thomas_sankara`. The TOC label stays plain
+text and navigation works, but editing the link URL changes the anchor and
+breaks every `#fragment` that pointed at it.
+
+The anchor rules come from real Codeberg output (Forgejo
+`17.0.0-178-4e13368+gitea-1.22.0`); the fixtures are under
+`tooling-core/tests/markdown/fixtures/forgejo`. Other Forgejo versions may
+differ.
 
 
 ## Contributing and Releasing

@@ -20,6 +20,8 @@ export async function runLinkValidation(
       validateMarkdownLinks(file, {
         validateExternal: config.validateExternalLinks,
         timeoutMs: config.linkTimeoutMs,
+        linkStyle: config.linkStyle,
+        ignoreLinks: config.ignoreLinks,
         verbose: config.verbose,
         onVerbose: config.verbose ? (msg) => console.log(msg) : undefined,
         onDebug: onDebug,

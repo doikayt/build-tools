@@ -1,0 +1,198 @@
+{
+  "forgejoVersion": "Forgejo 17.0.0-178-4e13368+gitea-1.22.0 (codeberg.org), captured 2026-12-17",
+  "source": "doikayt/writings master articles/commons-hub-pattern/README.md",
+  "headings": [
+    {
+      "source": "The Commons-Hub Pattern",
+      "id": "the-commons-hub-pattern"
+    },
+    {
+      "source": "Table of contents",
+      "id": "table-of-contents"
+    },
+    {
+      "source": "Overview",
+      "id": "overview"
+    },
+    {
+      "source": "Corporations as a governance technology, not a law of nature",
+      "id": "corporations-as-a-governance-technology-not-a-law-of-nature"
+    },
+    {
+      "source": "Factors favoring the emergence of the corporate model -- neoclassical view",
+      "id": "factors-favoring-the-emergence-of-the-corporate-model-neoclassical-view"
+    },
+    {
+      "source": "Drivers of the dissolution of the corporate model -- Marxist view",
+      "id": "drivers-of-the-dissolution-of-the-corporate-model-marxist-view"
+    },
+    {
+      "source": "1. The Commons layer and its Satellites",
+      "id": "1-the-commons-layer-and-its-satellites"
+    },
+    {
+      "source": "Bulwarks against enclosure of our digital commons",
+      "id": "bulwarks-against-enclosure-of-our-digital-commons"
+    },
+    {
+      "source": "The Tragedy of the Commons, proven wrong",
+      "id": "the-tragedy-of-the-commons-proven-wrong"
+    },
+    {
+      "source": "2. Governance layer — three mechanisms",
+      "id": "2-governance-layer-three-mechanisms"
+    },
+    {
+      "source": "Board",
+      "id": "board"
+    },
+    {
+      "source": "DAO",
+      "id": "dao"
+    },
+    {
+      "source": "Token-based delegated authority",
+      "id": "token-based-delegated-authority"
+    },
+    {
+      "source": "3. Resilience: surviving attack by design",
+      "id": "3-resilience-surviving-attack-by-design"
+    },
+    {
+      "source": "Resilience through dispersion",
+      "id": "resilience-through-dispersion"
+    },
+    {
+      "source": "Case study: the takedown of Autistici/Inventati",
+      "id": "case-study-the-takedown-of-autistici-inventati"
+    },
+    {
+      "source": "Technical mitigations",
+      "id": "technical-mitigations"
+    },
+    {
+      "source": "Technical infrastructure: [DNS](https://en.wikipedia.org/wiki/Domain_Name_System)",
+      "id": "technical-infrastructure-dns-https-en-wikipedia-org-wiki-domain_name_system"
+    },
+    {
+      "source": "Technical infrastructure: key and credential custodianship",
+      "id": "technical-infrastructure-key-and-credential-custodianship"
+    },
+    {
+      "source": "Trusted signer election",
+      "id": "trusted-signer-election"
+    },
+    {
+      "source": "Trusted signer roster design and jurisdictional dispersal",
+      "id": "trusted-signer-roster-design-and-jurisdictional-dispersal"
+    },
+    {
+      "source": "Financial mitigations",
+      "id": "financial-mitigations"
+    },
+    {
+      "source": "Fund flows",
+      "id": "fund-flows"
+    },
+    {
+      "source": "4. Distribution of economic benefits — from founder incentives to broad-based ownership",
+      "id": "4-distribution-of-economic-benefits-from-founder-incentives-to-broad-based-ownership"
+    },
+    {
+      "source": "ESOPs in a nutshell",
+      "id": "esops-in-a-nutshell"
+    },
+    {
+      "source": "When ESOPs make sense",
+      "id": "when-esops-make-sense"
+    },
+    {
+      "source": "C-corp or S-corp?",
+      "id": "c-corp-or-s-corp"
+    },
+    {
+      "source": "5. The stakes, and why our model has an edge",
+      "id": "5-the-stakes-and-why-our-model-has-an-edge"
+    },
+    {
+      "source": "The labor-market half of the advantage: elite overproduction and AI-driven displacement",
+      "id": "the-labor-market-half-of-the-advantage-elite-overproduction-and-ai-driven-displacement"
+    },
+    {
+      "source": "Cost advantages that a for-profit competitor can't match",
+      "id": "cost-advantages-that-a-for-profit-competitor-can-t-match"
+    },
+    {
+      "source": "Appendix A: historical and economic grounding",
+      "id": "appendix-a-historical-and-economic-grounding"
+    },
+    {
+      "source": "A.1 Why firms exist: Coase, the putting-out system, and what's changing now",
+      "id": "a-1-why-firms-exist-coase-the-putting-out-system-and-what-s-changing-now"
+    },
+    {
+      "source": "The tooling wave",
+      "id": "the-tooling-wave"
+    },
+    {
+      "source": "The AI wave",
+      "id": "the-ai-wave"
+    },
+    {
+      "source": "A.2 Marxist economics 101",
+      "id": "a-2-marxist-economics-101"
+    },
+    {
+      "source": "Use-value",
+      "id": "use-value"
+    },
+    {
+      "source": "Value and socially necessary labor time",
+      "id": "value-and-socially-necessary-labor-time"
+    },
+    {
+      "source": "From flint tools to factories",
+      "id": "from-flint-tools-to-factories"
+    },
+    {
+      "source": "Exchange-value and mechanization",
+      "id": "exchange-value-and-mechanization"
+    },
+    {
+      "source": "Surplus value",
+      "id": "surplus-value"
+    },
+    {
+      "source": "Class struggle and contradictions",
+      "id": "class-struggle-and-contradictions"
+    },
+    {
+      "source": "The tendency of the rate of profit to fall",
+      "id": "the-tendency-of-the-rate-of-profit-to-fall"
+    },
+    {
+      "source": "In accounting terms",
+      "id": "in-accounting-terms"
+    },
+    {
+      "source": "Quantifying the drivers of disillusionment and dissolution",
+      "id": "quantifying-the-drivers-of-disillusionment-and-dissolution"
+    },
+    {
+      "source": "A.3 Founder labor and fair reward",
+      "id": "a-3-founder-labor-and-fair-reward"
+    },
+    {
+      "source": "A.4 DAI backgrounder",
+      "id": "a-4-dai-backgrounder"
+    },
+    {
+      "source": "A.5 Income vs. retained earnings: a quick refresher",
+      "id": "a-5-income-vs-retained-earnings-a-quick-refresher"
+    },
+    {
+      "source": "Footnotes",
+      "id": "footnotes"
+    }
+  ]
+}
